@@ -1,0 +1,83 @@
+{
+  "name": "hardhat-project-template",
+  "description": "Standard project structure for EVM smart contract development",
+  "structure": {
+    "root": {
+      "files": [
+        "README.md",
+        "requirements.md",
+        "hardhat.config.js",
+        "package.json",
+        ".env.example",
+        ".gitignore"
+      ],
+      "directories": {
+        "contracts": {
+          "description": "Solidity smart contracts",
+          "subdirectories": ["interfaces", "libraries", "abstract", "mocks"]
+        },
+        "scripts": {
+          "description": "Deployment and interaction scripts",
+          "files": ["deploy.js"]
+        },
+        "test": {
+          "description": "Contract test files",
+          "files": []
+        },
+        "abi": {
+          "description": "Extracted contract ABIs in JSON format",
+          "files": []
+        },
+        "deployments": {
+          "description": "Deployment records by network",
+          "files": []
+        }
+      }
+    }
+  },
+  "requiredDependencies": {
+    "devDependencies": [
+      "hardhat",
+      "@nomicfoundation/hardhat-toolbox",
+      "@nomicfoundation/hardhat-verify"
+    ],
+    "dependencies": [
+      "dotenv",
+      "@openzeppelin/contracts"
+    ]
+  },
+  "optionalDependencies": {
+    "devDependencies": [
+      "@openzeppelin/hardhat-upgrades",
+      "hardhat-gas-reporter",
+      "solidity-coverage"
+    ]
+  },
+  "configFiles": {
+    "hardhat.config.js": {
+      "solidityVersion": "0.8.20",
+      "optimizerEnabled": true,
+      "optimizerRuns": 200
+    },
+    ".env.example": {
+      "variables": [
+        "PRIVATE_KEY",
+        "SEPOLIA_RPC_URL",
+        "POLYGON_RPC_URL",
+        "ETHERSCAN_API_KEY",
+        "POLYGONSCAN_API_KEY"
+      ]
+    }
+  },
+  "networks": {
+    "local": ["hardhat", "localhost"],
+    "testnet": ["sepolia", "mumbai", "bscTestnet", "arbitrumSepolia"],
+    "mainnet": ["mainnet", "polygon", "bsc", "arbitrum", "optimism"]
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy": "hardhat run scripts/deploy.js",
+    "verify": "hardhat verify"
+  }
+}
